@@ -50,7 +50,7 @@ export function NameHero() {
 
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-6">
         <p className="max-w-xs text-base leading-snug sm:max-w-sm sm:text-lg">
-          Product designer making quiet, considered software you want to pick up and hold.
+          I design by starting with people, then simplify until it works.
         </p>
         {moved ? (
           <button type="button" onClick={tidy} className="ink-link">
