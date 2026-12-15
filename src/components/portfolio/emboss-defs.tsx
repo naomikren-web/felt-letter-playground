@@ -3,7 +3,7 @@ export function EmbossDefs() {
   return (
     <svg aria-hidden width="0" height="0" className="pointer-events-none absolute">
       <defs>
-        <Emboss id="emboss" blur={3.4} scale={4.6} shadow={5} />
+        <Emboss id="emboss" blur={2.2} scale={4} shadow={4} />
         <Emboss id="emboss-sm" blur={1.1} scale={1.9} shadow={1.6} />
       </defs>
     </svg>
@@ -12,7 +12,7 @@ export function EmbossDefs() {
 
 function Emboss({ id, blur, scale, shadow }: { id: string; blur: number; scale: number; shadow: number }) {
   return (
-    <filter id={id} x="-25%" y="-25%" width="150%" height="160%" colorInterpolationFilters="sRGB">
+    <filter id={id} x="-80%" y="-40%" width="260%" height="190%" colorInterpolationFilters="sRGB">
       <feGaussianBlur in="SourceAlpha" stdDeviation={blur} result="bump" />
       <feDiffuseLighting in="bump" surfaceScale={scale} diffuseConstant={1.2} lightingColor="#fdfbf7" result="lit">
         <feDistantLight azimuth={225} elevation={56} />

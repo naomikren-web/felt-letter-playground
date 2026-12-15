@@ -23,10 +23,10 @@ export function NameHero() {
         <h1
           aria-label={LINES.join(" ")}
           data-ready={ready}
-          className="font-display select-none text-center text-[clamp(3.1rem,15.5vw,15rem)] leading-[0.98]"
+          className="font-script select-none text-center text-[clamp(4.2rem,20vw,19rem)] leading-[1.02]"
         >
           {LINES.map((line, l) => (
-            <span key={line} aria-hidden className={l === 0 ? "block whitespace-nowrap" : "block whitespace-nowrap italic"}>
+            <span key={line} aria-hidden className="block whitespace-nowrap">
               {[...line].map((char) => {
                 const i = index++;
                 return (

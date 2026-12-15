@@ -16,12 +16,11 @@ export function Seal({ className }: { className?: string }) {
       </text>
       <text
         x="60"
-        y="70"
+        y="69"
         textAnchor="middle"
-        fontSize="31"
-        fontStyle="italic"
+        fontSize="36"
         fill="currentColor"
-        className="font-display"
+        className="font-script"
       >
         nk
       </text>

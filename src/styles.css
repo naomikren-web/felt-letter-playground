@@ -76,6 +76,7 @@
   --color-sage: var(--sage);
   --color-mauve: var(--mauve);
   --font-display: "adobe-caslon-pro", "Adobe Caslon Pro", "Libre Caslon Text", Georgia, serif;
+  --font-script: "Send Flowers", "Snell Roundhand", cursive;
   --font-sans: "adobe-caslon-pro", "Adobe Caslon Pro", "Libre Caslon Text", Georgia, serif;
   --font-mono: "adobe-caslon-pro", "Adobe Caslon Pro", "Libre Caslon Text", Georgia, serif;
 }
