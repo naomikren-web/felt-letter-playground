@@ -1,41 +1,67 @@
-/** Lighting filters that make a flat shape look pressed up out of the paper. Rendered once, in the root. */
+/**
+ * Lighting filters that turn a flat shape into hand-embossed silver foil: the shape is fattened into a
+ * foil sheet, its centre is pushed up into a ridge, crinkled with noise, then lit like metal.
+ * Rendered once, in the root.
+ */
 export function EmbossDefs() {
   return (
     <svg aria-hidden width="0" height="0" className="pointer-events-none absolute">
       <defs>
-        <Emboss id="emboss" blur={2.2} scale={4} shadow={4} />
-        <Emboss id="emboss-sm" blur={1.1} scale={1.9} shadow={1.6} />
+        <Foil id="emboss" spread={7} blur={4} scale={10} shadow={5} crinkle="0.022 0.05" />
+        <Foil id="emboss-sm" spread={2.5} blur={1.5} scale={4.5} shadow={2} crinkle="0.06 0.13" />
       </defs>
     </svg>
   );
 }
 
-function Emboss({ id, blur, scale, shadow }: { id: string; blur: number; scale: number; shadow: number }) {
+function Foil({
+  id,
+  spread,
+  blur,
+  scale,
+  shadow,
+  crinkle,
+}: {
+  id: string;
+  spread: number;
+  blur: number;
+  scale: number;
+  shadow: number;
+  crinkle: string;
+}) {
+  const light = <feDistantLight azimuth={225} elevation={60} />;
   return (
     <filter id={id} x="-80%" y="-40%" width="260%" height="190%" colorInterpolationFilters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation={blur} result="bump" />
-      <feDiffuseLighting in="bump" surfaceScale={scale} diffuseConstant={1.2} lightingColor="#fdfbf7" result="lit">
-        <feDistantLight azimuth={225} elevation={56} />
+      <feMorphology in="SourceAlpha" operator="dilate" radius={spread} result="fat" />
+      <feGaussianBlur in="fat" stdDeviation="0.5" result="sheet" />
+      <feGaussianBlur in="SourceAlpha" stdDeviation={blur} result="ridge" />
+      <feTurbulence type="fractalNoise" baseFrequency={crinkle} numOctaves={2} seed={7} result="noise" />
+      <feComposite in="ridge" in2="noise" operator="arithmetic" k1="0" k2="0.8" k3="0.3" k4="0" result="bump" />
+      <feDiffuseLighting in="bump" surfaceScale={scale} diffuseConstant={1.1} lightingColor="#c6c9ce" result="matte">
+        {light}
       </feDiffuseLighting>
-      <feComposite in="lit" in2="SourceAlpha" operator="in" result="body" />
-      <feGaussianBlur in="SourceAlpha" stdDeviation={shadow} result="soft" />
-      <feOffset in="soft" dx={shadow * 0.6} dy={shadow * 1.1} result="cast" />
+      <feSpecularLighting
+        in="bump"
+        surfaceScale={scale}
+        specularConstant={0.9}
+        specularExponent={24}
+        lightingColor="#ffffff"
+        result="shine"
+      >
+        {light}
+      </feSpecularLighting>
+      <feComposite in="shine" in2="matte" operator="arithmetic" k1="0" k2="1" k3="1" k4="0.1" result="metal" />
+      <feComposite in="metal" in2="sheet" operator="in" result="body" />
+      <feGaussianBlur in="fat" stdDeviation={shadow} result="soft" />
+      <feOffset in="soft" dx={shadow * 0.5} dy={shadow} result="cast" />
       <feComponentTransfer in="cast" result="shadow">
-        <feFuncR type="linear" slope="0" intercept="0.24" />
-        <feFuncG type="linear" slope="0" intercept="0.2" />
-        <feFuncB type="linear" slope="0" intercept="0.17" />
-        <feFuncA type="linear" slope="0.42" />
-      </feComponentTransfer>
-      <feOffset in="SourceAlpha" dx="0.6" dy="1" result="edgeOff" />
-      <feComponentTransfer in="edgeOff" result="edge">
-        <feFuncR type="linear" slope="0" intercept="0.3" />
-        <feFuncG type="linear" slope="0" intercept="0.26" />
-        <feFuncB type="linear" slope="0" intercept="0.22" />
-        <feFuncA type="linear" slope="0.2" />
+        <feFuncR type="linear" slope="0" intercept="0.16" />
+        <feFuncG type="linear" slope="0" intercept="0.18" />
+        <feFuncB type="linear" slope="0" intercept="0.24" />
+        <feFuncA type="linear" slope="0.5" />
       </feComponentTransfer>
       <feMerge>
         <feMergeNode in="shadow" />
-        <feMergeNode in="edge" />
         <feMergeNode in="body" />
       </feMerge>
     </filter>

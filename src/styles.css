@@ -90,7 +90,7 @@
   --sage: oklch(0.89 0.035 135);
   --mauve: oklch(0.5 0.085 350);
   --ink: oklch(0.23 0.012 60);
-  --paper: oklch(0.966 0.012 90);
+  --paper: oklch(0.77 0.022 255);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -103,7 +103,7 @@
   --secondary: oklch(0.935 0.014 90);
   --secondary-foreground: var(--ink);
   --muted: oklch(0.935 0.014 90);
-  --muted-foreground: oklch(0.46 0.012 60);
+  --muted-foreground: oklch(0.34 0.02 255);
   --accent: var(--blush);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
@@ -265,17 +265,10 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    color: oklch(0.925 0.012 90);
+    color: oklch(0.72 0.024 255);
     text-shadow:
-      1px 1px 0 oklch(1 0 0 / 90%),
+      1px 1px 0 oklch(1 0 0 / 45%),
       -1px -1px 2px oklch(0.23 0.012 60 / 32%);
-  }
-
-  .seal {
-    display: block;
-    overflow: visible;
-    color: var(--card);
-    filter: url(#emboss-sm);
   }
 
   @media (max-width: 640px) {
