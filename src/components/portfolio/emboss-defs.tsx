@@ -31,7 +31,7 @@ function Foil({
   shadow: number;
   crinkle: string;
 }) {
-  const light = <feDistantLight azimuth={225} elevation={60} />;
+  const light = <feDistantLight azimuth={225} elevation={54} />;
   return (
     <filter id={id} x="-80%" y="-40%" width="260%" height="190%" colorInterpolationFilters="sRGB">
       <feMorphology in="SourceAlpha" operator="dilate" radius={spread} result="fat" />
@@ -39,20 +39,26 @@ function Foil({
       <feGaussianBlur in="SourceAlpha" stdDeviation={blur} result="ridge" />
       <feTurbulence type="fractalNoise" baseFrequency={crinkle} numOctaves={2} seed={7} result="noise" />
       <feComposite in="ridge" in2="noise" operator="arithmetic" k1="0" k2="0.8" k3="0.3" k4="0" result="bump" />
-      <feDiffuseLighting in="bump" surfaceScale={scale} diffuseConstant={1.1} lightingColor="#d3d6db" result="matte">
+      <feDiffuseLighting in="bump" surfaceScale={scale} diffuseConstant={1.1} lightingColor="#b3b8bf" result="matte">
         {light}
       </feDiffuseLighting>
       <feSpecularLighting
         in="bump"
         surfaceScale={scale}
-        specularConstant={0.9}
-        specularExponent={24}
+        specularConstant={1.1}
+        specularExponent={32}
         lightingColor="#ffffff"
         result="shine"
       >
         {light}
       </feSpecularLighting>
-      <feComposite in="shine" in2="matte" operator="arithmetic" k1="0" k2="1" k3="1" k4="0.1" result="metal" />
+      <feComposite in="shine" in2="matte" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="lit" />
+      {/* Push the mid-greys apart so it reads as reflective metal instead of white paper. */}
+      <feComponentTransfer in="lit" result="metal">
+        <feFuncR type="table" tableValues="0.16 0.36 0.55 0.7 0.84 1" />
+        <feFuncG type="table" tableValues="0.17 0.37 0.56 0.71 0.85 1" />
+        <feFuncB type="table" tableValues="0.2 0.4 0.59 0.74 0.87 1" />
+      </feComponentTransfer>
       <feComposite in="metal" in2="sheet" operator="in" result="body" />
       {/* A dark pewter edge around the foil: the part of the name that meets 3:1 contrast with the page. */}
       <feMorphology in="SourceAlpha" operator="dilate" radius={spread + rim} result="rimFat" />
