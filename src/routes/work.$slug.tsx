@@ -36,7 +36,7 @@ export const Route = createFileRoute("/work/$slug")({
 function Message({ title, body }: { title: string; body: string }) {
   return (
     <main className="mx-auto flex min-h-svh max-w-xl flex-col items-center justify-center px-5 text-center">
-      <h1 className="font-display text-6xl font-light italic">{title}</h1>
+      <h1 className="font-display text-5xl italic">{title}</h1>
       <p className="mt-5 text-2xl">{body}</p>
       <Link to="/" hash="work" className="ink-button mt-10">
         Back to the projects
@@ -67,10 +67,10 @@ function CaseStudy() {
       <p className="caption mt-14 text-muted-foreground">
         {project.kind} &mdash; {project.year}
       </p>
-      <h1 className="font-display mt-3 text-[clamp(3.5rem,13vw,10rem)] font-light italic leading-[0.9]">
+      <h1 className="font-display mt-3 text-[clamp(3rem,11vw,8.5rem)] italic leading-[0.9]">
         {project.title}
       </h1>
-      <p className="mt-8 max-w-2xl text-2xl leading-snug sm:text-3xl">{project.blurb}</p>
+      <p className="mt-8 max-w-2xl text-xl leading-snug sm:text-2xl">{project.blurb}</p>
 
       <div
         className="paper mt-16 aspect-4/3 rotate-[0.6deg] sm:aspect-16/9"
@@ -82,17 +82,17 @@ function CaseStudy() {
 
       <dl className="mt-20 grid gap-x-12 gap-y-4 border-t border-foreground/40 pt-10 md:grid-cols-[12rem_1fr] md:gap-y-12">
         <dt className={labels}>(a) My part</dt>
-        <dd className="mb-8 text-2xl leading-snug md:mb-0">{project.role}</dd>
+        <dd className="mb-8 text-lg leading-relaxed md:mb-0">{project.role}</dd>
 
         <dt className={labels}>(b) The itch</dt>
-        <dd className="mb-8 text-2xl leading-snug md:mb-0">{project.problem}</dd>
+        <dd className="mb-8 text-lg leading-relaxed md:mb-0">{project.problem}</dd>
 
         <dt className={labels}>(c) What I did</dt>
         <dd className="mb-8 md:mb-0">
-          <ul className="space-y-4 text-2xl leading-snug">
+          <ul className="space-y-4 text-lg leading-relaxed">
             {project.approach.map((step) => (
               <li key={step} className="flex gap-4">
-                <span aria-hidden className="font-mono text-base leading-8 text-mauve">
+                <span aria-hidden className="font-mono text-base leading-7 text-mauve">
                   ×
                 </span>
                 <span>{step}</span>
@@ -102,7 +102,7 @@ function CaseStudy() {
         </dd>
 
         <dt className={labels}>(d) How it landed</dt>
-        <dd className="text-2xl leading-snug">{project.outcome}</dd>
+        <dd className="text-lg leading-relaxed">{project.outcome}</dd>
       </dl>
 
       <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-foreground/40 pt-10">

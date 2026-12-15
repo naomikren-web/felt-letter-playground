@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { EmbossDefs } from "@/components/portfolio/emboss-defs";
 import { SiteHeader } from "../components/portfolio/site-header";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -100,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Mono:wght@300;400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap",
       },
     ],
   }),
@@ -119,6 +120,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <div className="grain-overlay" aria-hidden />
+        <EmbossDefs />
         <Scripts />
       </body>
     </html>

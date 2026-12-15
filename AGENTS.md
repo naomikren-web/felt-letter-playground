@@ -32,4 +32,6 @@ use the editor.
 ## Project rules
 - Project/case-study content lives in `src/lib/projects.ts`; the home grid and `/work/$slug` both read it. Why: one source so cards and case studies never drift.
 - Anything draggable uses `Grabbable` (`src/components/portfolio/grabbable.tsx`), which writes `translate`/`rotate` straight to the element. Why: dragging must not re-render React, and entry animations own `transform`.
-- Texture comes from the `--grain` token and the `paper`, `vellum`, `grid-paper`, `tape`, `grain-overlay` classes in `src/styles.css`; tinted sheets take a palette token as `--c`; cross-stitch motifs use `Stitch` (`src/components/portfolio/stitch.tsx`). Why: keeps texture and colour consistent.
+- Texture comes from the `--grain` and `--paper-relief` tokens and the `paper`, `vellum`, `tape`, `grain-overlay` classes in `src/styles.css`; tinted sheets take a palette token as `--c`. Why: keeps texture and colour consistent.
+- The raised-paper look (name letters, `Seal` logo) is the `embossed`/`seal` classes plus the SVG filters in `EmbossDefs`, rendered once in `__root.tsx`. Why: one light direction for everything embossed.
+- One typeface: every `--font-*` token points at the same Caslon stack (Adobe Fonts name first, free fallback after). Why: the owner asked for Caslon throughout; swapping the licensed font is a one-line change.
