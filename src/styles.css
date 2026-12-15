@@ -70,42 +70,65 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-tomato: var(--tomato);
+  --color-mustard: var(--mustard);
+  --color-sage: var(--sage);
+  --color-periwinkle: var(--periwinkle);
+  --color-bubblegum: var(--bubblegum);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 1rem;
+  /* Cut-paper palette */
+  --tomato: oklch(0.66 0.19 32);
+  --mustard: oklch(0.84 0.15 88);
+  --sage: oklch(0.73 0.1 152);
+  --periwinkle: oklch(0.68 0.13 277);
+  --bubblegum: oklch(0.81 0.11 5);
+  --ink: oklch(0.27 0.05 320);
+  --paper: oklch(0.955 0.028 88);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.985 0.015 88);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.985 0.015 88);
+  --popover-foreground: var(--ink);
+  --primary: var(--tomato);
+  --primary-foreground: oklch(0.985 0.015 88);
+  --secondary: oklch(0.91 0.045 88);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.925 0.032 88);
+  --muted-foreground: oklch(0.47 0.045 320);
+  --accent: var(--mustard);
+  --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.27 0.05 320 / 18%);
+  --input: oklch(0.27 0.05 320 / 22%);
+  --ring: var(--periwinkle);
+  --chart-1: var(--tomato);
+  --chart-2: var(--sage);
+  --chart-3: var(--periwinkle);
+  --chart-4: var(--mustard);
+  --chart-5: var(--bubblegum);
+  --sidebar: oklch(0.985 0.015 88);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--tomato);
+  --sidebar-primary-foreground: oklch(0.985 0.015 88);
+  --sidebar-accent: oklch(0.925 0.032 88);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: oklch(0.27 0.05 320 / 18%);
+  --sidebar-ring: var(--periwinkle);
+
+  /* Paper grain: black speckles with noisy transparency */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow-paper: 0 1px 0 oklch(0.27 0.05 320 / 25%), 0 10px 18px -8px oklch(0.27 0.05 320 / 35%);
+  --shadow-lifted: 0 2px 0 oklch(0.27 0.05 320 / 25%), 0 26px 30px -12px oklch(0.27 0.05 320 / 40%);
 }
 
 .dark {
@@ -152,5 +175,214 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+/* ---------- Texture ---------- */
+
+/* A sheet of grain laid over the whole page. */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: var(--grain-soft);
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+}
+
+/* A flat piece of cut paper: grain, soft edge light, a shadow underneath. */
+.paper {
+  position: relative;
+  border-radius: 0.5rem;
+  background-image: var(--grain-soft);
+  background-blend-mode: multiply;
+  box-shadow: var(--shadow-paper), inset 0 1px 0 oklch(1 0 0 / 35%);
+}
+
+.shape {
+  background-color: var(--c);
+  background-image: var(--grain-soft);
+  background-blend-mode: multiply;
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--c) 70%, black), 0 10px 12px -6px oklch(0.27 0.05 320 / 40%);
+}
+
+/* A thick felt letter: grain clipped to the glyph, with a chunky edge below. */
+.cutout {
+  --d: color-mix(in oklab, var(--c) 66%, black);
+  display: inline-block;
+  padding: 0.04em 0.015em 0.1em;
+  font-variation-settings: "opsz" 14, "SOFT" 100, "WONK" 0;
+  color: transparent;
+  background-image:
+    var(--grain),
+    linear-gradient(172deg, color-mix(in oklab, var(--c) 80%, white), var(--c) 55%);
+  background-size: 140px, 100% 100%;
+  background-clip: text;
+  filter: drop-shadow(0 0.018em 0 var(--d)) drop-shadow(0 0.03em 0 var(--d))
+    drop-shadow(0 0.07em 0.05em oklch(0.27 0.05 320 / 30%));
+  transition: filter 0.2s ease;
+}
+
+.sticker {
+  filter: drop-shadow(0 3px 0 oklch(0.27 0.05 320 / 35%))
+    drop-shadow(0 10px 8px oklch(0.27 0.05 320 / 25%));
+}
+
+/* ---------- Things you can pick up ---------- */
+
+.grabbable {
+  position: relative;
+  display: inline-block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition:
+    translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 0.2s ease;
+}
+
+.grabbable[data-grabbed] {
+  z-index: 50;
+  cursor: grabbing;
+  scale: 1.1;
+  transition:
+    rotate 0.12s ease-out,
+    scale 0.15s ease;
+}
+
+.grabbable[data-grabbed] .cutout {
+  filter: drop-shadow(0 0.018em 0 var(--d)) drop-shadow(0 0.03em 0 var(--d))
+    drop-shadow(0 0.22em 0.12em oklch(0.27 0.05 320 / 32%));
+}
+
+.drop-in {
+  display: inline-block;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 90%;
+  animation: drop-in 0.95s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
+}
+
+.grabbable:hover:not([data-grabbed]) .cutout,
+.grabbable:hover:not([data-grabbed]) .sticker {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+@keyframes drop-in {
+  0% {
+    transform: translateY(-120vh) rotate(calc(var(--tilt, 0deg) * 7));
+  }
+  58% {
+    transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1.1, 0.82);
+  }
+  74% {
+    transform: translateY(-7%) rotate(calc(var(--tilt, 0deg) * -0.6)) scale(0.95, 1.07);
+  }
+  88% {
+    transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1.03, 0.96);
+  }
+  100% {
+    transform: rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: -5deg;
+  }
+  65% {
+    rotate: 4deg;
+  }
+}
+
+/* ---------- Buttons and links ---------- */
+
+/* A chunky button that visibly squishes when pressed. */
+.press-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--foreground);
+  padding: 0.8rem 1.5rem;
+  font-weight: 700;
+  background-image: var(--grain-soft);
+  background-blend-mode: multiply;
+  box-shadow: 0 5px 0 var(--foreground);
+  transition:
+    translate 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.press-button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 7px 0 var(--foreground);
+}
+
+.press-button:active {
+  translate: 0 5px;
+  box-shadow: 0 0 0 var(--foreground);
+}
+
+.squiggle-link {
+  text-decoration: underline wavy transparent 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.squiggle-link:hover,
+.squiggle-link:focus-visible {
+  text-decoration-color: var(--tomato);
+}
+
+.project-card {
+  transition:
+    rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  rotate: 0deg;
+  translate: 0 -10px;
+  box-shadow: var(--shadow-lifted);
+}
+
+.tape {
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  width: 6.5rem;
+  height: 1.7rem;
+  translate: -50% 0;
+  rotate: -3deg;
+  background-color: color-mix(in oklab, var(--mustard) 55%, transparent);
+  background-image: var(--grain-soft);
+  box-shadow: 0 1px 2px oklch(0.27 0.05 320 / 20%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-in,
+  .grabbable:hover:not([data-grabbed]) .cutout,
+  .grabbable:hover:not([data-grabbed]) .sticker {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
 }

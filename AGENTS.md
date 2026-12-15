@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Project/case-study content lives in `src/lib/projects.ts`; the home grid and `/work/$slug` both read it. Why: one source so cards and case studies never drift.
+- Anything draggable uses `Grabbable` (`src/components/portfolio/grabbable.tsx`), which writes `translate`/`rotate` straight to the element. Why: dragging must not re-render React, and entry animations own `transform`.
+- Paper/felt texture comes from the `--grain` token and the `cutout`, `paper`, `grain-overlay` classes in `src/styles.css`; cutout colours are the palette tokens passed as `--c`. Why: keeps texture and colour consistent.
