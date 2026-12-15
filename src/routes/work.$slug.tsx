@@ -36,9 +36,9 @@ export const Route = createFileRoute("/work/$slug")({
 function Message({ title, body }: { title: string; body: string }) {
   return (
     <main className="mx-auto flex min-h-svh max-w-xl flex-col items-center justify-center px-5 text-center">
-      <h1 className="font-display text-5xl font-black">{title}</h1>
-      <p className="mt-4 text-lg text-foreground/80">{body}</p>
-      <Link to="/" hash="work" className="press-button mt-8 bg-primary text-primary-foreground">
+      <h1 className="font-display text-6xl font-light italic">{title}</h1>
+      <p className="mt-5 text-2xl">{body}</p>
+      <Link to="/" hash="work" className="ink-button mt-10">
         Back to the projects
       </Link>
     </main>
@@ -56,65 +56,58 @@ function BrokenProject({ error }: ErrorComponentProps) {
 
 function CaseStudy() {
   const { project, next } = Route.useLoaderData();
+  const labels = "caption pt-2 text-muted-foreground";
 
   return (
-    <main className="mx-auto max-w-4xl overflow-x-clip px-5 pb-24 pt-32 sm:px-10">
-      <Link to="/" hash="work" className="squiggle-link font-bold">
+    <main className="mx-auto max-w-5xl overflow-x-clip px-5 pb-24 pt-32 sm:px-10">
+      <Link to="/" hash="work" className="ink-link">
         &larr; All projects
       </Link>
 
-      <p className="font-hand mt-10 -rotate-2 text-3xl text-muted-foreground">
-        {project.kind}, {project.year}
+      <p className="caption mt-14 text-muted-foreground">
+        {project.kind} &mdash; {project.year}
       </p>
-      <h1 className="font-display mt-2 text-[clamp(3rem,11vw,7.5rem)] font-black leading-none">
-        <span className="cutout" style={{ "--c": `var(--${project.color})` } as CSSProperties}>
-          {project.title}
-        </span>
+      <h1 className="font-display mt-3 text-[clamp(3.5rem,13vw,10rem)] font-light italic leading-[0.9]">
+        {project.title}
       </h1>
-      <p className="mt-6 max-w-2xl text-xl text-foreground/80 sm:text-2xl">{project.blurb}</p>
+      <p className="mt-8 max-w-2xl text-2xl leading-snug sm:text-3xl">{project.blurb}</p>
 
-      <div className="paper mt-12 rotate-1 bg-card p-4">
+      <div
+        className="paper mt-16 aspect-4/3 rotate-[0.6deg] sm:aspect-16/9"
+        style={{ "--c": `var(--${project.color})` } as CSSProperties}
+      >
         <span className="tape" aria-hidden />
-        <div
-          className="shape aspect-16/9 overflow-hidden rounded-md"
-          style={{ "--c": `var(--${project.color})` } as CSSProperties}
-        >
-          <div className="mx-auto aspect-4/3 h-full">
-            <ProjectArt slug={project.slug} />
-          </div>
-        </div>
+        <ProjectArt slug={project.slug} />
       </div>
 
-      <dl className="mt-16 grid gap-12 md:grid-cols-[14rem_1fr]">
-        <dt className="font-hand text-3xl text-muted-foreground">My part</dt>
-        <dd className="text-xl">{project.role}</dd>
+      <dl className="mt-20 grid gap-x-12 gap-y-4 border-t border-foreground/40 pt-10 md:grid-cols-[12rem_1fr] md:gap-y-12">
+        <dt className={labels}>(a) My part</dt>
+        <dd className="mb-8 text-2xl leading-snug md:mb-0">{project.role}</dd>
 
-        <dt className="font-hand text-3xl text-muted-foreground">The itch</dt>
-        <dd className="text-xl">{project.problem}</dd>
+        <dt className={labels}>(b) The itch</dt>
+        <dd className="mb-8 text-2xl leading-snug md:mb-0">{project.problem}</dd>
 
-        <dt className="font-hand text-3xl text-muted-foreground">What I did</dt>
-        <dd>
-          <ul className="space-y-4 text-xl">
+        <dt className={labels}>(c) What I did</dt>
+        <dd className="mb-8 md:mb-0">
+          <ul className="space-y-4 text-2xl leading-snug">
             {project.approach.map((step) => (
               <li key={step} className="flex gap-4">
-                <span aria-hidden className="shape mt-2 size-3 shrink-0 rounded-full" style={{ "--c": `var(--${project.color})` } as CSSProperties} />
+                <span aria-hidden className="font-mono text-base leading-8 text-mauve">
+                  ×
+                </span>
                 <span>{step}</span>
               </li>
             ))}
           </ul>
         </dd>
 
-        <dt className="font-hand text-3xl text-muted-foreground">How it landed</dt>
-        <dd className="text-xl">{project.outcome}</dd>
+        <dt className={labels}>(d) How it landed</dt>
+        <dd className="text-2xl leading-snug">{project.outcome}</dd>
       </dl>
 
-      <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t-2 border-dashed border-border pt-10">
-        <p className="font-hand text-3xl text-muted-foreground">next on the desk</p>
-        <Link
-          to="/work/$slug"
-          params={{ slug: next.slug }}
-          className="press-button bg-primary text-primary-foreground"
-        >
+      <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-foreground/40 pt-10">
+        <p className="caption text-muted-foreground">Next on the desk</p>
+        <Link to="/work/$slug" params={{ slug: next.slug }} className="ink-button">
           {next.title} <span aria-hidden>→</span>
         </Link>
       </div>

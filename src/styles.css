@@ -70,65 +70,64 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-tomato: var(--tomato);
-  --color-mustard: var(--mustard);
+  --color-blush: var(--blush);
+  --color-sky: var(--sky);
+  --color-butter: var(--butter);
   --color-sage: var(--sage);
-  --color-periwinkle: var(--periwinkle);
-  --color-bubblegum: var(--bubblegum);
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-hand: "Caveat", "Comic Sans MS", cursive;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-mauve: var(--mauve);
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-sans: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 :root {
-  --radius: 1rem;
-  /* Cut-paper palette */
-  --tomato: oklch(0.66 0.19 32);
-  --mustard: oklch(0.84 0.15 88);
-  --sage: oklch(0.73 0.1 152);
-  --periwinkle: oklch(0.68 0.13 277);
-  --bubblegum: oklch(0.81 0.11 5);
-  --ink: oklch(0.27 0.05 320);
-  --paper: oklch(0.955 0.028 88);
+  --radius: 0.125rem;
+  /* Stationery palette: cream paper, soft ink, pale tinted sheets */
+  --blush: oklch(0.9 0.035 8);
+  --sky: oklch(0.89 0.03 240);
+  --butter: oklch(0.93 0.045 95);
+  --sage: oklch(0.89 0.035 135);
+  --mauve: oklch(0.5 0.085 350);
+  --ink: oklch(0.23 0.012 60);
+  --paper: oklch(0.966 0.012 90);
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: oklch(0.985 0.015 88);
+  --card: oklch(0.985 0.006 90);
   --card-foreground: var(--ink);
-  --popover: oklch(0.985 0.015 88);
+  --popover: oklch(0.985 0.006 90);
   --popover-foreground: var(--ink);
-  --primary: var(--tomato);
-  --primary-foreground: oklch(0.985 0.015 88);
-  --secondary: oklch(0.91 0.045 88);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: oklch(0.935 0.014 90);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.925 0.032 88);
-  --muted-foreground: oklch(0.47 0.045 320);
-  --accent: var(--mustard);
+  --muted: oklch(0.935 0.014 90);
+  --muted-foreground: oklch(0.46 0.012 60);
+  --accent: var(--blush);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.27 0.05 320 / 18%);
-  --input: oklch(0.27 0.05 320 / 22%);
-  --ring: var(--periwinkle);
-  --chart-1: var(--tomato);
+  --border: oklch(0.23 0.012 60 / 22%);
+  --input: oklch(0.23 0.012 60 / 28%);
+  --ring: var(--mauve);
+  --chart-1: var(--mauve);
   --chart-2: var(--sage);
-  --chart-3: var(--periwinkle);
-  --chart-4: var(--mustard);
-  --chart-5: var(--bubblegum);
-  --sidebar: oklch(0.985 0.015 88);
+  --chart-3: var(--sky);
+  --chart-4: var(--butter);
+  --chart-5: var(--blush);
+  --sidebar: oklch(0.985 0.006 90);
   --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--tomato);
-  --sidebar-primary-foreground: oklch(0.985 0.015 88);
-  --sidebar-accent: oklch(0.925 0.032 88);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: oklch(0.935 0.014 90);
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: oklch(0.27 0.05 320 / 18%);
-  --sidebar-ring: var(--periwinkle);
+  --sidebar-border: oklch(0.23 0.012 60 / 22%);
+  --sidebar-ring: var(--mauve);
 
   /* Paper grain: black speckles with noisy transparency */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --shadow-paper: 0 1px 0 oklch(0.27 0.05 320 / 25%), 0 10px 18px -8px oklch(0.27 0.05 320 / 35%);
-  --shadow-lifted: 0 2px 0 oklch(0.27 0.05 320 / 25%), 0 26px 30px -12px oklch(0.27 0.05 320 / 40%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --shadow-paper: 0 0 0 1px oklch(0.23 0.012 60 / 5%), 0 1px 2px oklch(0.23 0.012 60 / 12%), 0 10px 20px -12px oklch(0.23 0.012 60 / 28%);
+  --shadow-lifted: 0 0 0 1px oklch(0.23 0.012 60 / 5%), 0 2px 3px oklch(0.23 0.012 60 / 12%), 0 28px 34px -18px oklch(0.23 0.012 60 / 38%);
 }
 
 .dark {
@@ -184,205 +183,228 @@
 }
 
 @layer components {
-/* ---------- Texture ---------- */
+  /* ---------- Texture ---------- */
 
-/* A sheet of grain laid over the whole page. */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  background-image: var(--grain-soft);
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-}
-
-/* A flat piece of cut paper: grain, soft edge light, a shadow underneath. */
-.paper {
-  position: relative;
-  border-radius: 0.5rem;
-  background-image: var(--grain-soft);
-  background-blend-mode: multiply;
-  box-shadow: var(--shadow-paper), inset 0 1px 0 oklch(1 0 0 / 35%);
-}
-
-.shape {
-  background-color: var(--c);
-  background-image: var(--grain-soft);
-  background-blend-mode: multiply;
-  box-shadow: 0 3px 0 color-mix(in oklab, var(--c) 70%, black), 0 10px 12px -6px oklch(0.27 0.05 320 / 40%);
-}
-
-/* A thick felt letter: grain clipped to the glyph, with a chunky edge below. */
-.cutout {
-  --d: color-mix(in oklab, var(--c) 66%, black);
-  display: inline-block;
-  padding: 0.04em 0.015em 0.1em;
-  font-variation-settings: "opsz" 14, "SOFT" 100, "WONK" 0;
-  color: transparent;
-  background-image:
-    var(--grain),
-    linear-gradient(172deg, color-mix(in oklab, var(--c) 80%, white), var(--c) 55%);
-  background-size: 140px, 100% 100%;
-  background-clip: text;
-  filter: drop-shadow(0 0.018em 0 var(--d)) drop-shadow(0 0.03em 0 var(--d))
-    drop-shadow(0 0.07em 0.05em oklch(0.27 0.05 320 / 30%));
-  transition: filter 0.2s ease;
-}
-
-.sticker {
-  filter: drop-shadow(0 3px 0 oklch(0.27 0.05 320 / 35%))
-    drop-shadow(0 10px 8px oklch(0.27 0.05 320 / 25%));
-}
-
-/* ---------- Things you can pick up ---------- */
-
-.grabbable {
-  position: relative;
-  display: inline-block;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  transition:
-    translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
-    rotate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
-    scale 0.2s ease;
-}
-
-.grabbable[data-grabbed] {
-  z-index: 50;
-  cursor: grabbing;
-  scale: 1.1;
-  transition:
-    rotate 0.12s ease-out,
-    scale 0.15s ease;
-}
-
-.grabbable[data-grabbed] .cutout {
-  filter: drop-shadow(0 0.018em 0 var(--d)) drop-shadow(0 0.03em 0 var(--d))
-    drop-shadow(0 0.22em 0.12em oklch(0.27 0.05 320 / 32%));
-}
-
-.drop-in {
-  display: inline-block;
-  transform: rotate(var(--tilt, 0deg));
-  transform-origin: 50% 90%;
-  animation: drop-in 0.95s cubic-bezier(0.3, 0.7, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
-}
-
-.grabbable:hover:not([data-grabbed]) .cutout,
-.grabbable:hover:not([data-grabbed]) .sticker {
-  animation: wiggle 0.5s ease-in-out;
-}
-
-@keyframes drop-in {
-  0% {
-    transform: translateY(-120vh) rotate(calc(var(--tilt, 0deg) * 7));
+  /* A sheet of grain laid over the whole page. */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.4;
+    mix-blend-mode: multiply;
   }
-  58% {
-    transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1.1, 0.82);
+
+  /* An opaque sheet of paper; set --c for a tinted sheet. */
+  .paper {
+    position: relative;
+    background-color: var(--c, var(--card));
+    background-image: var(--grain);
+    background-blend-mode: multiply;
+    box-shadow: var(--shadow-paper);
   }
-  74% {
-    transform: translateY(-7%) rotate(calc(var(--tilt, 0deg) * -0.6)) scale(0.95, 1.07);
+
+  /* Tracing paper: tinted, see-through, with fold creases. */
+  .vellum {
+    position: relative;
+    background-color: color-mix(in oklab, var(--c, var(--blush)) 68%, transparent);
+    background-image:
+      linear-gradient(to right, transparent calc(50% - 0.5px), oklch(1 0 0 / 55%) 50%, transparent calc(50% + 0.5px)),
+      linear-gradient(to bottom, transparent calc(33.3% - 0.5px), oklch(1 0 0 / 55%) 33.3%, transparent calc(33.3% + 0.5px)),
+      linear-gradient(to bottom, transparent calc(66.6% - 0.5px), oklch(1 0 0 / 55%) 66.6%, transparent calc(66.6% + 0.5px)),
+      var(--grain);
+    box-shadow: 0 1px 2px oklch(0.23 0.012 60 / 10%), 0 12px 22px -14px oklch(0.23 0.012 60 / 30%);
   }
-  88% {
-    transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1.03, 0.96);
+
+  .grid-paper {
+    background-color: var(--card);
+    background-image:
+      linear-gradient(to right, oklch(0.23 0.012 60 / 12%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.23 0.012 60 / 12%) 1px, transparent 1px);
+    background-size: 14px 14px;
+    box-shadow: var(--shadow-paper);
   }
-  100% {
+
+  .tape {
+    position: absolute;
+    top: -0.65rem;
+    left: 50%;
+    width: 4.5rem;
+    height: 1.3rem;
+    translate: -50% 0;
+    rotate: -2deg;
+    background-color: color-mix(in oklab, var(--blush) 75%, transparent);
+    background-image: var(--grain);
+    box-shadow: 0 1px 1px oklch(0.23 0.012 60 / 12%);
+  }
+
+  /* Cross-stitch: a pattern drawn in tiny typewriter crosses. */
+  .stitch {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: var(--s, 9px);
+    line-height: 0.85;
+    white-space: pre;
+    color: var(--mauve);
+    user-select: none;
+  }
+
+  /* ---------- Type ---------- */
+
+  .caption {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ink-letter {
+    display: inline-block;
+    transition:
+      translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s ease,
+      text-shadow 0.25s ease;
+  }
+
+  /* ---------- Things you can pick up ---------- */
+
+  .grabbable {
+    position: relative;
+    display: inline-block;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition:
+      translate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      rotate 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.25s ease;
+  }
+
+  .grabbable[data-grabbed] {
+    z-index: 50;
+    cursor: grabbing;
+    scale: 1.05;
+    transition:
+      rotate 0.12s ease-out,
+      scale 0.2s ease;
+  }
+
+  .grabbable:hover:not([data-grabbed]) .ink-letter {
+    translate: 0 -0.035em;
+    color: var(--mauve);
+  }
+
+  .grabbable[data-grabbed] .ink-letter {
+    color: var(--mauve);
+    text-shadow: 0 0.09em 0.07em oklch(0.23 0.012 60 / 22%);
+  }
+
+  .grabbable[data-grabbed] :is(.paper, .vellum, .grid-paper) {
+    box-shadow: var(--shadow-lifted);
+  }
+
+  /* Ink settling onto the page. */
+  .ink-in {
+    display: inline-block;
     transform: rotate(var(--tilt, 0deg));
-  }
-}
-
-@keyframes wiggle {
-  0%,
-  100% {
-    rotate: 0deg;
-  }
-  30% {
-    rotate: -5deg;
-  }
-  65% {
-    rotate: 4deg;
-  }
-}
-
-/* ---------- Buttons and links ---------- */
-
-/* A chunky button that visibly squishes when pressed. */
-.press-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  border: 2px solid var(--foreground);
-  padding: 0.8rem 1.5rem;
-  font-weight: 700;
-  background-image: var(--grain-soft);
-  background-blend-mode: multiply;
-  box-shadow: 0 5px 0 var(--foreground);
-  transition:
-    translate 0.12s ease,
-    box-shadow 0.12s ease;
-}
-
-.press-button:hover {
-  translate: 0 -2px;
-  box-shadow: 0 7px 0 var(--foreground);
-}
-
-.press-button:active {
-  translate: 0 5px;
-  box-shadow: 0 0 0 var(--foreground);
-}
-
-.squiggle-link {
-  text-decoration: underline wavy transparent 2px;
-  text-underline-offset: 6px;
-  transition: text-decoration-color 0.2s ease;
-}
-
-.squiggle-link:hover,
-.squiggle-link:focus-visible {
-  text-decoration-color: var(--tomato);
-}
-
-.project-card {
-  transition:
-    rotate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.35s ease;
-}
-
-.project-card:hover,
-.project-card:focus-visible {
-  rotate: 0deg;
-  translate: 0 -10px;
-  box-shadow: var(--shadow-lifted);
-}
-
-.tape {
-  position: absolute;
-  top: -0.8rem;
-  left: 50%;
-  width: 6.5rem;
-  height: 1.7rem;
-  translate: -50% 0;
-  rotate: -3deg;
-  background-color: color-mix(in oklab, var(--mustard) 55%, transparent);
-  background-image: var(--grain-soft);
-  box-shadow: 0 1px 2px oklch(0.27 0.05 320 / 20%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .drop-in,
-  .grabbable:hover:not([data-grabbed]) .cutout,
-  .grabbable:hover:not([data-grabbed]) .sticker {
-    animation: none;
+    animation: ink-in 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 65ms + 150ms);
   }
 
-  html {
-    scroll-behavior: auto;
+  @keyframes ink-in {
+    0% {
+      opacity: 0;
+      filter: blur(0.06em);
+      transform: translateY(0.14em) rotate(var(--tilt, 0deg));
+    }
+    100% {
+      opacity: 1;
+      filter: blur(0);
+      transform: rotate(var(--tilt, 0deg));
+    }
   }
-}
+
+  /* A pen flourish that writes itself. */
+  .flourish path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 2.4s cubic-bezier(0.6, 0, 0.2, 1) 1.2s forwards;
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ---------- Buttons and links ---------- */
+
+  .ink-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid var(--foreground);
+    padding: 0.75rem 1.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .ink-button:hover,
+  .ink-button:focus-visible {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  .ink-link {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: underline 1px;
+    text-underline-offset: 5px;
+    transition: color 0.2s ease;
+  }
+
+  .ink-link:hover,
+  .ink-link:focus-visible,
+  a:hover > .ink-link,
+  a:focus-visible > .ink-link {
+    color: var(--mauve);
+  }
+
+  .project-card .project-panel {
+    transition:
+      translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      rotate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.5s ease;
+  }
+
+  .project-card:hover .project-panel,
+  .project-card:focus-visible .project-panel {
+    translate: 0 -8px;
+    rotate: -0.8deg;
+    box-shadow: var(--shadow-lifted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ink-in {
+      animation: none;
+    }
+
+    .flourish path {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }

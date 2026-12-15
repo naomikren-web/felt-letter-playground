@@ -1,11 +1,11 @@
-export type CutoutColor = "tomato" | "mustard" | "sage" | "periwinkle" | "bubblegum";
+export type SheetColor = "blush" | "butter" | "sage" | "sky" | "mauve";
 
 export type Project = {
   slug: string;
   title: string;
   kind: string;
   year: string;
-  color: CutoutColor;
+  color: SheetColor;
   blurb: string;
   role: string;
   problem: string;
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     title: "Loop",
     kind: "A kinder calendar",
     year: "2025",
-    color: "periwinkle",
+    color: "sky",
     blurb: "A calendar that shows your week as a shape, not a wall of boxes.",
     role: "Product designer",
     problem:
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     title: "Tin Can",
     kind: "Voice notes for families",
     year: "2025",
-    color: "tomato",
+    color: "blush",
     blurb: "Voice messages for grandparents, with one big squishy button.",
     role: "Design & research",
     problem:
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     title: "Field Kit",
     kind: "Design system",
     year: "2024",
-    color: "mustard",
+    color: "butter",
     blurb: "A design system that feels like a well-loved box of stamps.",
     role: "Systems designer",
     problem:

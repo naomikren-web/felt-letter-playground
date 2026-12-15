@@ -1,47 +1,49 @@
-import type { CSSProperties } from "react";
-
-/** Little cut-paper scenes, one per project. Purely decorative. */
+/** Small ink drawings, one per project. Purely decorative. */
 export function ProjectArt({ slug }: { slug: string }) {
-  const c = (name: string) => ({ "--c": `var(--${name})` }) as CSSProperties;
-  const shape = "shape absolute";
-
-  if (slug === "pocket-garden") {
-    return (
-      <div aria-hidden className="relative size-full">
-        <div className={`${shape} bottom-[12%] left-1/2 h-[30%] w-[34%] -translate-x-1/2 rounded-b-[40%] rounded-t-md`} style={c("tomato")} />
-        <div className={`${shape} bottom-[40%] left-[48%] h-[38%] w-[4%] rounded-full`} style={c("foreground")} />
-        <div className={`${shape} bottom-[52%] left-[24%] h-[22%] w-[26%] -rotate-12 rounded-[100%_0_100%_0]`} style={c("background")} />
-        <div className={`${shape} bottom-[62%] left-[50%] h-[24%] w-[28%] rotate-12 rounded-[0_100%_0_100%]`} style={c("mustard")} />
-      </div>
-    );
-  }
-  if (slug === "loop") {
-    return (
-      <div aria-hidden className="relative size-full">
-        <div className={`${shape} left-[14%] top-[18%] aspect-square w-[34%] rounded-full`} style={c("background")} />
-        <div className={`${shape} left-[22%] top-[29%] aspect-square w-[18%] rounded-full`} style={c("periwinkle")} />
-        <div className={`${shape} right-[12%] top-[38%] aspect-square w-[27%] rounded-full`} style={c("bubblegum")} />
-        <div className={`${shape} bottom-[12%] left-[34%] aspect-square w-[16%] rounded-full`} style={c("mustard")} />
-      </div>
-    );
-  }
-  if (slug === "tin-can") {
-    return (
-      <div aria-hidden className="relative size-full">
-        <div className={`${shape} left-[12%] top-[30%] h-[40%] w-[26%] -rotate-12 rounded-xl`} style={c("background")} />
-        <div className={`${shape} right-[12%] top-[26%] h-[40%] w-[26%] rotate-12 rounded-xl`} style={c("mustard")} />
-        <div className={`${shape} left-[34%] top-[48%] h-[3%] w-[34%] -rotate-3 rounded-full`} style={c("foreground")} />
-        <div className={`${shape} bottom-[10%] left-[42%] aspect-square w-[12%] rounded-full`} style={c("bubblegum")} />
-      </div>
-    );
-  }
   return (
-    <div aria-hidden className="relative size-full">
-      <div className={`${shape} left-[12%] top-[16%] h-[18%] w-[44%] rounded-full`} style={c("tomato")} />
-      <div className={`${shape} right-[12%] top-[16%] aspect-square w-[14%] rounded-full`} style={c("background")} />
-      <div className={`${shape} left-[12%] top-[42%] h-[18%] w-[76%] rounded-xl`} style={c("background")} />
-      <div className={`${shape} bottom-[14%] left-[12%] h-[18%] w-[30%] rounded-full`} style={c("periwinkle")} />
-      <div className={`${shape} bottom-[14%] right-[12%] h-[18%] w-[38%] rounded-xl`} style={c("sage")} />
-    </div>
+    <svg
+      aria-hidden
+      viewBox="0 0 200 200"
+      className="absolute inset-0 m-auto size-[62%]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {slug === "pocket-garden" ? (
+        <>
+          <path d="M66 122h68v10H66zM71 132l7 42h44l7-42" />
+          <path d="M100 122c-2-24 4-40 0-66" />
+          <path d="M100 96c-20-4-31-18-29-30 16 2 28 14 29 30ZM100 80c19-3 31-17 29-30-16 3-28 15-29 30Z" />
+          <path d="M84 150h3M112 158h3M97 164h3" />
+        </>
+      ) : slug === "loop" ? (
+        <>
+          <circle cx="82" cy="96" r="40" />
+          <circle cx="122" cy="108" r="40" />
+          <circle cx="156" cy="46" r="5" />
+          <path d="M40 160c14 8 30 10 44 6M150 150l8 6-9 5" />
+        </>
+      ) : slug === "tin-can" ? (
+        <>
+          <ellipse cx="56" cy="62" rx="20" ry="7" />
+          <path d="M36 62v44a20 7 0 0 0 40 0V62M36 78a20 7 0 0 0 40 0" />
+          <ellipse cx="146" cy="110" rx="20" ry="7" />
+          <path d="M126 110v44a20 7 0 0 0 40 0v-44M126 126a20 7 0 0 0 40 0" />
+          <path d="M56 113c6 58 78 40 90-3" />
+        </>
+      ) : (
+        <>
+          <rect x="38" y="44" width="78" height="24" rx="12" />
+          <circle cx="148" cy="56" r="12" />
+          <rect x="38" y="86" width="124" height="34" rx="2" />
+          <path d="M50 103h46M50 110h28" />
+          <rect x="38" y="138" width="52" height="24" rx="12" />
+          <rect x="104" y="138" width="58" height="24" rx="2" />
+          <path d="M143 51l10 10M153 51l-10 10" />
+        </>
+      )}
+    </svg>
   );
 }
