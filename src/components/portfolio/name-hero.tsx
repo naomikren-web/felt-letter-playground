@@ -19,6 +19,15 @@ export function NameHero() {
 
   return (
     <section className="relative flex h-svh min-h-[34rem] flex-col px-5 pb-6 pt-28 sm:px-10 sm:pb-8">
+      <div className="absolute right-5 top-5 z-50 sm:right-10 sm:top-7">
+        {moved ? (
+          <button type="button" onClick={tidy} className="ink-link">
+            Tidy up
+          </button>
+        ) : (
+          <p className="caption text-muted-foreground">Grab a letter</p>
+        )}
+      </div>
       <div className="flex flex-1 items-center justify-center">
         <h1
           aria-label={LINES.join(" ")}
@@ -48,18 +57,9 @@ export function NameHero() {
         </h1>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-6">
-        <p className="max-w-xs text-base leading-snug sm:max-w-sm sm:text-lg">
-          I design by starting with people, then simplify until it works.
-        </p>
-        {moved ? (
-          <button type="button" onClick={tidy} className="ink-link">
-            Tidy up
-          </button>
-        ) : (
-          <span className="caption text-muted-foreground">Grab a letter</span>
-        )}
-      </div>
+      <p className="max-w-xs text-base leading-snug sm:max-w-sm sm:text-lg">
+        I design by starting with people, then simplify the problem until it works.
+      </p>
     </section>
   );
 }

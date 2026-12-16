@@ -90,7 +90,7 @@
   --sage: oklch(0.89 0.035 135);
   --mauve: oklch(0.5 0.085 350);
   --ink: oklch(0.23 0.012 60);
-  --paper: oklch(0.77 0.022 255);
+  --paper: oklch(0.845 0.03 245);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -265,7 +265,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    color: oklch(0.72 0.026 255);
+    color: oklch(0.795 0.032 245);
     text-shadow:
       1px 1px 0 oklch(1 0 0 / 45%),
       -1px -1px 2px oklch(0.23 0.012 60 / 32%);

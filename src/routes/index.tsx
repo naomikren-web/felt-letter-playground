@@ -4,7 +4,7 @@ import { NameHero } from "@/components/portfolio/name-hero";
 
 const TITLE = "Naomi Krenitsyn — Product Designer";
 const DESCRIPTION =
-  "Naomi Krenitsyn, Denver-based product designer. I design by starting with people, then simplify until it works.";
+  "Naomi Krenitsyn, Denver-based product designer. I design by starting with people, then simplify the problem until it works.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
